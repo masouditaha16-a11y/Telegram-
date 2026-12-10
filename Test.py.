@@ -1,0 +1,18 @@
+
+import os
+import requests
+
+token = os.environ["TELEGRAM_BOT_TOKEN"]
+channel = os.environ["TELEGRAM_CHAT_ID"]
+
+response = requests.post(
+    f"https://api.telegram.org/bot{token}/sendMessage",
+    json={
+        "chat_id": channel,
+        "text": "🕷 New season automation is connected.\n\nYour auto-poster is coming.",
+    },
+    timeout=30
+)
+
+print(response.json())
+response.raise_for_status()
